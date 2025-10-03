@@ -1,51 +1,92 @@
 package labcodeinspection;
 
+import java.util.Locale;
+
+/**
+ * Email class for managing employee email accounts
+ */
 public class Email {
 
-	private String m_firstName;
-	private String m_lastName;
-	private String password = null;
-	private String department;
-	private int defaultpasswordLength = 8;
-	private String email;
+    /** Employee's first name */
+    private final String firstName;
 
-	public Email(String firstName, String lastName) {
-		this.m_firstName = firstName;
-		this.m_lastName = lastName;
-	}
+    /** Employee's last name */
+    private final String lastName;
 
-	public void showInfo() {
-		System.out.println("\nFIRST NAME= " + m_firstName + "\nLAST NAME= " + m_lastName);
-		System.out.println("DEPARMENT= " + department + "\nEMAIL= " + email + "\nPASSWORD= " + password);
-	}
+    /** Generated password */
+    private String passwordValue;
 
-	public void setDeparment(int depChoice) {
-		switch (depChoice) {
-		case 1:
-			this.department = "sales";
-			break;
-		case 2:
-			this.department = "dev";
-			break;
-		case 3:
-			this.department = "acct";
-			break;
-		}
-	}
+    /** Department code */
+    private String department;
 
-	private String randomPassword(int length) {
-		String set = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890#$&@*";
-		char[] password = new char[length];
-		for (int i = 0; i < length; i++) {
-			int rand = (int) (Math.random() * set.length());
-			password[i] = set.charAt(rand);
-		}
-		return new String(password);
-	}
+    /** Default password length */
+    private static final int DEFAULT_LENGTH = 8;
 
-	public void generateEmail() {
-		this.password = this.randomPassword(this.defaultpasswordLength);
-		this.email = this.m_firstName.toLowerCase() + this.m_lastName.toLowerCase() + "@" + this.department
-				+ ".espol.edu.ec";
-	}
+    /** Generated email address */
+    private String emailAddress;
+
+    /**
+     * Constructor for Email
+     * @param firstName employee's first name
+     * @param lastName employee's last name
+     */
+    public Email(final String firstName, final String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    /**
+     * Display email information
+     */
+    @SuppressWarnings("PMD.SystemPrintln")
+    public void showInfo() {
+        System.out.println("\nFIRST NAME= " + firstName + "\nLAST NAME= " + lastName);
+        System.out.println("DEPARTMENT= " + department + "\nEMAIL= " + emailAddress + "\nPASSWORD= " + passwordValue);
+    }
+
+    /**
+     * Set department based on choice
+     * @param depChoice department code
+     */
+    public void setDepartment(final int depChoice) {
+        switch (depChoice) {
+            case 1:
+                this.department = "sales";
+                break;
+            case 2:
+                this.department = "dev";
+                break;
+            case 3:
+                this.department = "acct";
+                break;
+            default:
+                this.department = "unknown";
+                break;
+        }
+    }
+
+    /**
+     * Generate random password
+     * @param length password length
+     * @return generated password
+     */
+    private String randomPassword(final int length) {
+        final String set = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890#$&@*";
+        final char[] passwordArray = new char[length];
+        for (int i = 0; i < length; i++) {
+            final int rand = (int) (Math.random() * set.length());
+            passwordArray[i] = set.charAt(rand);
+        }
+        return new String(passwordArray);
+    }
+
+    /**
+     * Generate complete email address
+     */
+    public void generateEmail() {
+        this.passwordValue = this.randomPassword(DEFAULT_LENGTH);
+        final String firstLower = this.firstName.toLowerCase(Locale.ENGLISH);
+        final String lastLower = this.lastName.toLowerCase(Locale.ENGLISH);
+        this.emailAddress = firstLower + lastLower + "@" + this.department + ".espol.edu.ec";
+    }
 }
